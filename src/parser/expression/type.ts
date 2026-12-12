@@ -1,20 +1,21 @@
-import { Token } from "../type.ts";
+import { Token } from "../../type.ts";
 
 export enum expressionType {
     number = "number",
     functionCall = "functionCall",
     operator = "operator",
-    variableCall = "variableCall"
+    variableCall = "variableCall",
+    Parentheses = "Parentheses"
 }
 
-export type expresion = treeFunctionCall | treeNumber | treeOperator | treeVariableCall
+export type expresion = treeFunctionCall | treeNumber | treeOperator | treeVariableCall | treeParentheses
 
-export type representer = treeFunctionCall | treeNumber | treeVariableCall
+export type representer = treeFunctionCall | treeNumber | treeVariableCall | treeParentheses
 
 export interface treeFunctionCall {
     type: expressionType.functionCall,
     function: string,
-    param: expresion
+    param: expresion[]
 }
 
 export interface treeNumber {
@@ -33,3 +34,10 @@ export interface treeVariableCall {
     type: expressionType.variableCall,
     name: string
 }
+
+export interface treeParentheses {
+    type: expressionType.Parentheses,
+    expression: expresion
+}
+
+export type psudoTreeRepresenter = [representer, number]

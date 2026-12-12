@@ -18,6 +18,8 @@ export enum TokenType {
     number = "number",
     symbol = "symbol",
     string = "string",
+    punctuation = "punctuation",
+    comma = "comma",
     A = "A", // if parser needs a special token
 }
 

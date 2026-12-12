@@ -1,10 +1,11 @@
 import { assertEquals } from "jsr:@std/assert";
-import lexer from "../lexer/lexer.ts";
+import lexer from "../../lexer/lexer.ts";
 import expression from "./expression.ts"
 import { expresion, expressionType } from "./type.ts";
+import * as fs from "node:fs"
 
 Deno.test({
-    name: "parser test",
+    name: "expression presure test",
     fn() {
         function rnd(min, max) {
             return Math.floor(Math.random() * (max - min)) + min;
@@ -53,9 +54,36 @@ Deno.test({
 });
 
 Deno.test({
-    name: "parser test simple",
+    name: "parser expression function call simple",
     fn() {
-            const ab = expression(lexer("2 + 30 + b(ace + 1 / 26)"))
-            console.log(ab)
-        }
+        const ab = expression(lexer("2 + 30 - b(ace + 1 / 26, hello)"))
+        assertEquals(ab, {
+            type: "operator",
+            operation: "-",
+            left: {
+                type: "operator",
+                operation: "+",
+                left: { type: "number", value: 2 },
+                right: { type: "number", value: 30 }
+            },
+            right: {
+                type: "functionCall",
+                function: "b",
+                param: [
+                    {
+                        type: "operator",
+                        operation: "+",
+                        left: { type: "variableCall", name: "ace" },
+                        right: {
+                            type: "operator",
+                            operation: "/",
+                            left: { type: "number", value: 1 },
+                            right: { type: "number", value: 26 }
+                        }
+                    },
+                    { type: "variableCall", name: "hello" }
+                ]
+            }
+        })
+    }
 });

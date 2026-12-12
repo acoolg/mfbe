@@ -1,7 +1,7 @@
 import { logType, PreToken, Token, TokenType } from "../type.ts";
 import * as config from "../config.ts";
 import { getKeyContent, logg, logSucsess, preToken, preTokenToToken, token } from "../util.ts";
-import { log } from "node:console";
+import console from "../interface/console.ts"
 
 const charSet = {
     identifierStart: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$@".split(""),
@@ -10,7 +10,9 @@ const charSet = {
     dquote: "\"".split(""),
     symbol: "()[]{}".split(""),
     calcSymbol: ">=<+-*/".split(""), // because += -= is one token, but () should be two
-    punchuation: ".".split("")
+    punctuation: ".".split(""),
+    comma: ",".split("")
+
 };
 
 const wholeSet = new Set()
@@ -60,7 +62,7 @@ export default function (code: string): Token[] {
             line = line.slice(token.slice)
         }
     }
-    
+
     return result;
 }
 
@@ -113,6 +115,18 @@ function getToken(line: string) {
         slice = keyWord.slice
     }
 
+    if (is(charSet.punctuation)) {
+        result = preToken(TokenType.punctuation, keyCharacter)
+
+        slice = 1
+    }
+
+    if (is(charSet.comma)) {
+        result = preToken(TokenType.comma, keyCharacter)
+
+        slice = 1
+    }
+
     return {
         preToken: result,
         slice: slice
@@ -121,10 +135,10 @@ function getToken(line: string) {
 
 function checkToken(token: Token) {
     const type = token.type
-    
+
     if (type == TokenType.number) {
-        if (!IsNumber(token.text)) ErrorIllegal(token) 
-    } 
+        if (!IsNumber(token.text)) ErrorIllegal(token)
+    }
 }
 // TODO: let's be more fun
 
@@ -205,4 +219,9 @@ function getString(code: string) {
         text: result.join(""),
         slice: result.length + 2
     }
+}
+
+function hello(a:string) {
+    ;
+
 }

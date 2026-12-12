@@ -42,7 +42,7 @@ try {
         } else {
             config.commandList = commandPreset[configFile[configKey.commandList]]
         }
-        
+
     }
 
     if (configFile[configKey.maxToken] != undefined) {
@@ -55,3 +55,5 @@ try {
 export const maxTokenLength = config.maxToken
 export const prefix = config.prefix
 export const commandList = config.commandList
+export const expressionRecursionLenth = 4096
+export const maxIndentation = 4096

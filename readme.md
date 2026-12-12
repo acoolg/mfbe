@@ -52,28 +52,16 @@ regolith install mfbe
 full filter use manual is in my [filter repo](example.com)
 
 
-## important file tree
-```tree
-mfbe/
-├─ src/
-│  ├─ lexer/
-│  │  ├─ lexer.ts
-│  │  └─ main.ts
-│  ├─ parser/
-│  │  └─ parser.ts
-│  ├─ config.ts
-│  ├─ type.ts
-│  └─ util.ts
-└─ index.ts
+## develoment
+download the project to yuor computer
+```bash
+git clone https://github.com/acoolg/mfbe
+npm install
 ```
+recommended to have [deno](https://deno.com/) installed while modifying this project
 
-* ### `src/util.ts` - tools and utils
-like `getKeyContent(CharSet, context)` or `token(type, content, line, pointer)` and more
-
-* ### `src/lexer.ts` and `src/main.ts` - the whole lexer logic
-nothing more
-
-* ### `src/type.ts` - every type
-
-the full explanation would be in [contrubute helper](https://google.com)
-
+and run
+```bash
+npm run dev
+```
+to test
